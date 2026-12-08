@@ -22,16 +22,56 @@ class starter {
 		while(true){
 			System.out.println("What action would you like to take?");
 			System.out.println("1. Check text file (file)");
-			System.out.println("2. Print the text given (print)");
-			System.out.println("3. Print the text backwards (printBack)");
-			System.out.println("4. Print a certain number of words (printNum)");
-			System.out.println("5. Change the text file (change)");
-			System.out.println("6. Check the number of words in a text (check)");
-			System.out.println("7. Most common word (common)");
+			System.out.println("2. Print the text given (print)"); //Finished
+			System.out.println("3. Print the text backwards (printBack)");//Finished
+			System.out.println("4. Print a certain number of words (printNum)");//Finished
+			System.out.println("5. Change the text file (change)");//Finished
+			System.out.println("6. Check the number of words in a text (check)");//Finished
+			System.out.println("7. Most common word (common)");//Finished
 			String choice = sc.nextLine();
 			System.out.println();
 
 			// Your code goes here.
+			while (!choice.equals("file") && !choice.equals("print") && !choice.equals("printBack") && !choice.equals("printNum") && !choice.equals("change") && !choice.equals("check") && !choice.equals("common")) {
+				System.out.println("Entered number was invalid. Please try again.");
+				choice = sc.nextLine();
+			}
+			if (choice.equals("file")) {
+				System.out.println("What word would you like to check for?");
+				String checkWord = sc.nextLine();
+				System.out.println(checkWord + " appears " + checksArray(arr, checkWord) + " times in the text.");
+			}
+			else if (choice.equals("print")) {
+				printsArray(arr);
+			}
+			else if (choice.equals("printBack")) {
+				printsArrayBack(arr);
+			}
+			else if (choice.equals("printNum")) {
+				System.out.println("How many words would you like to print.");
+				int num = sc.nextInt();
+				String clear = sc.nextLine();
+				printsNumber(arr, num);
+			}
+			else if (choice.equals("change")) {
+				System.out.println("Please enter the file name of one of the text files in the \'books\' folder: (Ex: test.txt)");
+				textFile = sc.nextLine();
+				arr = fillArray(textFile);
+			}
+			else if (choice.equals("check")) {
+				if (arr.length > 1) {
+					System.out.println("There are " + arr.length + " words in the text.");
+				}
+				else {
+					System.out.println("There is " + arr.length + " word in the text.");
+				}
+			}
+			else if (choice.equals("common")) {
+				System.out.println("The most common word is " + mostCommon(arr) + ".");
+			}
+			else {
+				System.out.println("Error. Please try again.");
+			}
 
 			System.out.println("----------");
 		}
@@ -42,7 +82,10 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i] + " ");
+		}
+		System.out.println();
 	}
 
 
@@ -50,7 +93,10 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[arr.length - i - 1] + " ");
+		}
+		System.out.println();
 	}
 
 
@@ -60,7 +106,15 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if (num <= arr.length) {
+			for (int i = 0; i < num; i++) {
+				System.out.print(arr[i] + " ");
+			}
+			System.out.println();
+		}
+		else {
+			System.out.println("Entered number was too large. Please try again.");
+		}
 	}
 
 
@@ -70,8 +124,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int targetWord = 0;
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i].equalsIgnoreCase(check)) {
+				targetWord++;
+			}
+		}
+		return targetWord;
 	}
 
 
@@ -82,8 +141,21 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		int max = 0;
+		String  saveWord = "";
+		for (int i = 0; i < arr.length; i++){
+			int counter = 0;
+			for (int j = 0; j < arr.length; j++) {
+				if (arr[i].equalsIgnoreCase(arr[j])){
+					counter++;
+				}
+			}
+			if (counter >= max) {
+				max = counter;
+				saveWord = arr[i];
+			}
+		}
+		return saveWord;
 	}
 
 
