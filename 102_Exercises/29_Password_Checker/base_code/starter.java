@@ -29,7 +29,32 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
-		
+        int strength1 = 0;
+        int strength2 = 0;
+        int strength3 = 0;
+        int theWeak = 0;
+        for (int j = 0; j < passwords.length; j++) {
+            String p = passwords[j];
+            boolean hasSymbol = false;
+            if (p.contains("!") || p.contains("@") || p.contains("#") || p.contains("$") || p.contains("%") || p.contains("^") || p.contains("&") || p.contains("*")) {
+                hasSymbol = true;
+            }
+            if (p.length() >= 8 & hasSymbol) {
+                strength3++;
+            }
+            else if (p.length() >= 8) {
+                strength1++;
+            }
+            else if (hasSymbol) {
+                strength2++;
+            }
+            else {
+                theWeak++;
+            }
+        }
+		System.out.println("There were " + theWeak + " passwords that were the weakest strength level.");
+        System.out.println("There were " + strength1 + " passwords that were in the first strength level.");
+        System.out.println("There were " + strength2 + " passwords that were in the second strength level.");
+        System.out.println("There were " + strength3 + " passwords that were in the third strength level.");
 	}
 }
